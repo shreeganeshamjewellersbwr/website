@@ -1,33 +1,24 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { MessageCircle, RefreshCw } from 'lucide-react';
 import { whatsapp } from '../data/site';
 import SectionTitle from './SectionTitle';
 
 /* Stock still in the shop, read live from the shop's own app (same database as its bills). */
-const STOCK_URL = import.meta.env.VITE_STOCK_URL || 'https://shreeganeshamjewellersapp.vercel.app/api/public/stock';
 const PAGE = 12;
 
 const rupees = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`;
 const grams = (n) => `${Number(n).toFixed(3).replace(/\.?0+$/, '')} g`;
 
-/** focus: { title, segments[] } picked from Collections, or null for everything */
-export default function LiveStockSection({ focus, onClearFocus }) {
-  const [data, setData] = useState(null);
-  const [failed, setFailed] = useState(false);
+/**
+ * data: the stock list (useStock); focus: { title, segments[] } picked from a collection, or null.
+ * Shown only while the showroom has pieces listed.
+ */
+export default function LiveStockSection({ data, focus, onClearFocus }) {
   // the visitor's own pick wins until another collection is tapped
   const [choice, setChoice] = useState({ focus: null, seg: 'all' });
   const segment = choice.focus === focus ? choice.seg : focus ? focus.segments.join(',') : 'all';
   const [more, setMore] = useState({ seg: 'all', n: PAGE });
   const shown = more.seg === segment ? more.n : PAGE;
-
-  useEffect(() => {
-    const ctl = new AbortController();
-    fetch(STOCK_URL, { signal: ctl.signal })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then(setData)
-      .catch((e) => e.name !== 'AbortError' && setFailed(true));
-    return () => ctl.abort();
-  }, []);
 
   const segments = useMemo(() => {
     const seen = new Map();
@@ -41,6 +32,8 @@ export default function LiveStockSection({ focus, onClearFocus }) {
     setChoice({ focus, seg: s });
     if (s === 'all') onClearFocus?.();
   };
+  if (!data || data.items.length === 0) return null;
+
   const chip = (active) =>
     `h-10 rounded-full px-5 text-[13px] font-semibold transition-all ${
       active ? 'bg-ink text-white shadow-[0_8px_20px_-8px_rgba(20,20,46,0.6)]' : 'border border-slate-300 bg-white text-slate-700 hover:border-slate-400'
@@ -60,20 +53,12 @@ export default function LiveStockSection({ focus, onClearFocus }) {
               LIVE FROM THE SHOWROOM
             </span>
           }
-          title="Available in store"
+          title="Fresh in the showroom"
         >
           The pieces in our Beawar showroom right now. When a piece is sold, it leaves this list by itself.
         </SectionTitle>
 
-        {failed ? (
-          <Empty text="The showroom list could not be loaded just now. Message us on WhatsApp and we will send you photos." />
-        ) : !data ? (
-          <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
-            {Array.from({ length: 4 }, (_, i) => (
-              <div key={i} className="aspect-[3/4] animate-pulse rounded-2xl bg-slate-200/70" />
-            ))}
-          </div>
-        ) : (
+        {(
           <>
             {segments.length > 1 && (
               <div className="mb-10 flex flex-wrap justify-center gap-2">

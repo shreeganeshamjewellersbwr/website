@@ -4,8 +4,8 @@ import { store, whatsapp } from '../data/site';
 
 const LINKS = [
   ['Collections', '#collections'],
-  ['In Store', '#in-store'],
   ['Showroom Pieces', '#signature'],
+  ['How We Price', '#pricing'],
   ['Our Promise', '#promise'],
   ['Visit Us', '#visit'],
 ];

@@ -22,51 +22,69 @@ export const store = {
 export const whatsapp = (text = 'Namaste Shree Ganesham Jewellers, I visited your website and would like to know more.') =>
   `https://wa.me/91${store.phone}?text=${encodeURIComponent(text)}`;
 
-/* the shop's segments; `segments` are the ids used by the shop app's stock */
-export const collections = [
+/*
+ * The shop's collections, as its own item lists have them.
+ * art: the drawing shown; segments: the shop app's ids, to count live stock.
+ */
+export const houses = [
   {
-    id: 'silver-925',
+    id: 'jewellery',
     title: '92.5 Silver Jewellery',
-    line: 'Payal, kada, chains, rings and everyday sterling pieces',
-    image: '/assets/images/card_silver_jewellery.jpg',
+    hi: 'चाँदी के गहने',
+    line: 'Sterling silver for every day and every celebration.',
+    art: 'payal',
+    items: ['Payal', 'Kada', 'Chains', 'Toe Rings', 'Pendant Sets', 'Bracelets', 'Earrings & Tops', 'Baby Nazariya'],
     segments: ['925', 'mrp'],
   },
   {
     id: 'zewar',
     title: 'Zewar',
-    line: 'Traditional Rajasthani silver ornaments for every ceremony',
-    image: '/assets/images/bridal_model.jpg',
+    hi: 'ज़ेवर',
+    line: 'Heavy traditional silver — kada, kandora and handmade payal.',
+    art: 'kada',
+    items: ['Kada', 'Kada Payal', 'Handmade Payal', 'Kandora', 'Bangles', 'Baby Kada'],
     segments: ['jhewar'],
   },
   {
     id: 'murti',
     title: '999 Silver Murti',
-    line: 'Ganesh, Laxmi and more in pure 999 silver',
+    hi: 'चाँदी की मूर्ति',
+    line: 'Pure silver murti for the home mandir and for gifting.',
     image: '/assets/images/card_silver_articles.jpg',
+    items: ['Laxmi Ganesh', 'Kuber', 'Radha Krishna', 'Khatushyam Ji', 'Shreenath Ji', 'Hanuman Ji', 'Shiv Pariwar'],
     segments: ['murti'],
   },
   {
     id: 'bartan',
-    title: 'Silver Bartan',
-    line: 'Thali, glass, katori and puja articles',
-    image: '/assets/images/ganesha.jpg',
+    title: 'Bartan & Pooja',
+    hi: 'बर्तन और पूजा',
+    line: 'Thali, deepak, ghanti and silver for the dining table.',
+    art: 'thali',
+    items: ['Pooja Thali', 'Deepak', 'Ghanti', 'Glass', 'Katori', 'Agarbatti Stand', 'Dibbi'],
     segments: ['bartan'],
   },
   {
     id: 'coins',
     title: 'Silver Coins',
-    line: '5 g to 100 g coins for festivals and gifting',
-    image: '/assets/images/card_gift_items.jpg',
+    hi: 'चाँदी के सिक्के',
+    line: 'For Dhanteras, Diwali, weddings and every shubh muhurat.',
+    art: 'coins',
+    items: ['5 g', '10 g', '20 g', '50 g', '100 g'],
     segments: ['coin'],
   },
   {
     id: 'gifting',
     title: 'Gifting & Gold Foil',
-    line: 'Frames, German silver and gold foil keepsakes',
-    image: null,
+    hi: 'गिफ्ट और गोल्ड फ़ॉइल',
+    line: 'Gold foil frames of your Bhagwan, German silver and keepsakes that say shubh.',
+    art: 'frame',
+    items: ['Gold Foil Frames', 'Dry Fruit Box', 'Tea Cup Set', 'Pen Box', 'Elephant', 'Peacock', 'Keychain'],
     segments: ['gifting', 'gold'],
   },
 ];
+
+/* names that run along the ribbon under the hero */
+export const ribbon = ['Payal', 'Kada', 'Toe Rings', 'Chains', 'Laxmi Ganesh Murti', 'Pooja Thali', 'Deepak', 'Silver Coins', 'Kandora', 'Gold Foil Frames', 'Baby Nazariya', 'Ghanti'];
 
 /* pieces photographed in the showroom */
 export const signature = [
@@ -100,12 +118,12 @@ export const promises = [
     text: '92.5 sterling and 999 pure silver, marked on the tag of every piece.',
   },
   {
-    title: 'Priced by weight, openly',
-    text: "Weight pieces are priced at the day's silver rate plus making per gram, written on your bill.",
-  },
-  {
     title: 'Every piece weighed',
     text: 'Each piece carries its own tag with its net weight, so you know exactly what you buy.',
+  },
+  {
+    title: 'Help choosing',
+    text: 'Tell us the occasion and your budget — we will help you choose, in the shop or on WhatsApp.',
   },
   {
     title: 'Repairs & polishing',
