@@ -6,6 +6,7 @@ import LiveBullionTicker from './components/LiveBullionTicker';
 import OurCollectionsSection from './components/OurCollectionsSection';
 import CraftsmanshipSection from './components/CraftsmanshipSection';
 import FeaturedProductsSection from './components/FeaturedProductsSection';
+import LiveStockSection from './components/LiveStockSection';
 import PriceCalculator from './components/PriceCalculator';
 import VisitStoreSection from './components/VisitStoreSection';
 import StoryPillarsSection from './components/StoryPillarsSection';
@@ -46,6 +47,9 @@ export default function App() {
 
       {/* 6. Featured Products (Segment 4: Clean White) */}
       <FeaturedProductsSection onOpenQuickView={setQuickViewItem} />
+
+      {/* 6B. Available in Store: live stock from the shop app */}
+      <LiveStockSection />
 
       {/* 7. Interactive Gold & Silver Price Calculator (Segment 5A: Dark Luxury) */}
       <PriceCalculator />
