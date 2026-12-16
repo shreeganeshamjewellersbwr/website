@@ -1,12 +1,13 @@
 import React, { useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { heroSlides, heroVideo, whatsapp } from "../data/site";
+import { heroSlides, heroVideo, store, whatsapp } from "../data/site";
+import WhatsAppIcon from "./WhatsAppIcon";
 import Link from "./Link";
 import { useLang } from "../i18n";
 
 const STEP = 6000;
 const btn =
-  "min-h-12 items-center justify-center gap-2 rounded-full px-7 text-[15px] lg:min-h-14 lg:px-9 lg:text-[16px] font-bold transition-colors";
+  "min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 text-[14px] min-[380px]:px-5 min-[380px]:text-[15px] sm:px-7 lg:min-h-14 lg:px-9 lg:text-[16px] font-bold transition-colors";
 
 /*
  * The home page's opening film: the shop's photos one after another with a slow
@@ -31,7 +32,7 @@ export default function HeroReel() {
   return (
     <section className="pb-0">
       <div
-        className="relative h-[calc(100svh-76px)] min-h-[540px] w-full overflow-hidden bg-night sm:h-[min(100svh,900px)] lg:h-[clamp(680px,100svh,980px)]"
+        className="relative h-[100svh] min-h-[560px] w-full overflow-hidden bg-night sm:h-[min(100svh,900px)] lg:h-[clamp(680px,100svh,980px)]"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
@@ -149,12 +150,12 @@ export default function HeroReel() {
             )}
           </p>
           <div
-            className="rise flex flex-wrap gap-3"
+            className="rise flex flex-wrap gap-2.5 sm:gap-3"
             style={{ animationDelay: "800ms" }}
           >
             <Link
               to="/#shop"
-              className={`${btn} inline-flex bg-white text-navy hover:bg-[#e9ecf7]`}
+              className={`${btn} inline-flex flex-1 bg-white text-navy hover:bg-[#e9ecf7] sm:flex-none`}
             >
               {t("Shop by category", "कैटेगरी देखें")}
             </Link>
@@ -162,9 +163,19 @@ export default function HeroReel() {
               href={whatsapp()}
               target="_blank"
               rel="noreferrer"
-              className={`${btn} hidden border border-white/60 text-white hover:bg-white/10 sm:inline-flex`}
+              className={`${btn} inline-flex flex-1 border border-white/60 text-white backdrop-blur-sm hover:bg-white/10 sm:flex-none`}
             >
-              {t("Ask on WhatsApp", "व्हाट्सऐप पर पूछें")}
+              <WhatsAppIcon className="size-[18px]" />
+              <span className="sm:hidden">{t("WhatsApp", "व्हाट्सऐप")}</span>
+              <span className="hidden sm:inline">{t("Ask on WhatsApp", "व्हाट्सऐप पर पूछें")}</span>
+            </a>
+            <a
+              href={store.mapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-11 basis-full items-center justify-center gap-1.5 text-[14px] font-semibold text-white/85 underline decoration-white/40 underline-offset-4 hover:text-white sm:hidden"
+            >
+              {t("Get directions to the shop", "दुकान का रास्ता देखें")} →
             </a>
           </div>
         </div>

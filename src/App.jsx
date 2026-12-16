@@ -43,7 +43,7 @@ export default function App() {
         {r.page === 'piece' && <Piece key={r.id} id={r.id} stock={data} loading={!data && !failed} />}
       </main>
       <Footer />
-      <MobileBar text={pieceText} />
+      <MobileBar text={pieceText} afterHero={r.page === 'home'} />
     </div>
   );
 }
