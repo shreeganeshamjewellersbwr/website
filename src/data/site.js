@@ -23,6 +23,7 @@ export const whatsapp = (text = 'Namaste Shree Ganesham Jewellers, I visited you
   `https://wa.me/91${store.phone}?text=${encodeURIComponent(text)}`;
 
 const IMG = '/assets/images/';
+const PRODUCTS = '/assets/products/';
 
 /*
  * The six collections, as the shop's own item lists have them.
@@ -40,8 +41,16 @@ export const collections = [
     sample: 'Payal · Kada · Chains · Toe Rings',
     kind: '92.5 sterling · sold by weight',
     image: IMG + 'card_silver_jewellery.jpg',
-    items: ['Payal', 'Kada', 'Chains', 'Toe Rings', 'Pendant Sets', 'Bracelets', 'Earrings & Tops', 'Baby Nazariya'],
-    itemImages: { 'Pendant Sets': IMG + 'card_silver_jewellery.jpg', Bracelets: IMG + 'infinity_bracelet.jpg' },
+    items: ['Payal', 'Kada', 'Rings', 'Chains', 'Toe Rings', 'Pendant Sets', 'Bracelets', 'Earrings & Tops', 'Baby Nazariya'],
+    itemImages: {
+      Kada: PRODUCTS + 'peacock-design-ladies-kada-1.jpg',
+      Rings: PRODUCTS + 'knot-design-ladies-ring-1.jpg',
+      Chains: PRODUCTS + 'leaf-chain-pendant-1.jpg',
+      'Pendant Sets': IMG + 'card_silver_jewellery.jpg',
+      Bracelets: IMG + 'infinity_bracelet.jpg',
+      'Earrings & Tops': PRODUCTS + 'rose-gold-butterfly-stud-earrings-1.jpg',
+    },
+    itemTypes: { Kada: 'kada', Rings: 'ring', Chains: 'pendant', 'Pendant Sets': 'pendant', Bracelets: 'bracelet', 'Earrings & Tops': 'earring' },
     itemPieces: { Bracelets: 'infinity-bracelet' },
     segments: ['925', 'mrp'],
   },
@@ -81,10 +90,22 @@ export const collections = [
     line: 'Thali, deepak, ghanti and silver for the dining table.',
     sample: 'Pooja Thali · Deepak · Katori',
     kind: 'Silver · sold by weight',
-    image: null,
-    items: ['Pooja Thali', 'Deepak', 'Ghanti', 'Glass', 'Katori', 'Agarbatti Stand', 'Dibbi'],
-    itemImages: {},
-    itemPieces: {},
+    image: PRODUCTS + 'silver-utensils.jpg',
+    items: ['Pooja Thali', 'Deepak', 'Ghanti', 'Glass', 'Katori', 'Spoon', 'Agarbatti Stand', 'Dibbi'],
+    itemImages: {
+      Deepak: PRODUCTS + 'silver-pooja-deepak-diya-1.jpg',
+      Ghanti: PRODUCTS + 'silver-pooja-ghanti-bell-1.jpg',
+      Glass: PRODUCTS + 'silver-glass-1.jpg',
+      Katori: PRODUCTS + 'silver-katori-bowl-1.jpg',
+      Spoon: PRODUCTS + 'silver-spoon-floral-design-1.jpg',
+    },
+    itemPieces: {
+      Deepak: 'silver-pooja-deepak-diya',
+      Ghanti: 'silver-pooja-ghanti-bell',
+      Glass: 'silver-glass',
+      Katori: 'silver-katori-bowl',
+      Spoon: 'silver-spoon-floral-design',
+    },
     segments: ['bartan'],
   },
   {
@@ -95,7 +116,7 @@ export const collections = [
     line: 'For Dhanteras, Diwali, weddings and every shubh muhurat.',
     sample: '5 g · 10 g · 20 g · 50 g · 100 g',
     kind: '999 fine silver · sold by weight',
-    image: IMG + 'card_gift_items.jpg',
+    image: PRODUCTS + 'silver-coins.jpg',
     items: ['5 g Coin', '10 g Coin', '20 g Coin', '50 g Coin', '100 g Coin'],
     itemImages: {},
     itemPieces: {},

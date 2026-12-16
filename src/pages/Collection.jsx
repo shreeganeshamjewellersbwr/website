@@ -1,23 +1,44 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { collections, whatsapp } from '../data/site';
+import { products } from '../data/products';
 import Link from '../components/Link';
 import Photo from '../components/Photo';
+import ProductCard from '../components/ProductCard';
 import StockCard from '../components/StockCard';
 import { eyebrow } from '../components/ui';
 
 const card = 'flex flex-col rounded-[18px] bg-paper px-3 pb-4 pt-3';
 const cardBtn = 'mt-auto flex min-h-12 items-center justify-center rounded-full border border-ink text-[14px] font-bold hover:opacity-85';
+const chip = (on) => `inline-flex min-h-11 flex-none items-center rounded-full px-[18px] text-[14px] font-bold ${on ? 'bg-ink text-white' : 'border border-chip text-ink hover:border-ink'}`;
+const PLURAL = { kada: 'Kadas', bracelet: 'Bracelets', ring: 'Rings', pendant: 'Pendants', earring: 'Earrings', bartan: 'Bartan', pooja: 'Pooja' };
+const sectionTitle = 'mb-5 mt-0 font-display text-[28px] font-semibold sm:text-[32px]';
 
 export default function Collection({ id, stock }) {
   const c = collections.find((x) => x.id === id) ?? collections[0];
   const live = (stock?.items ?? []).filter((it) => c.segments.includes(it.segmentId));
+  const mine = products.filter((p) => p.collection === c.id);
+  const [pick, setPick] = useState({ type: 'all', gender: 'all' });
+  const forGender = mine.filter((p) => pick.gender === 'all' || p.gender === pick.gender);
+  const types = [...new Set(forGender.map((p) => p.type))];
+  const bothGenders = mine.some((p) => p.gender === 'm') && mine.some((p) => p.gender === 'f');
+  const shown = forGender.filter((p) => pick.type === 'all' || p.type === pick.type);
+  // a type the chosen side has none of falls back to all
+  const chooseGender = (g) => setPick((s) => ({ gender: g, type: mine.some((p) => (g === 'all' || p.gender === g) && p.type === s.type) ? s.type : 'all' }));
+
+  const showType = (type) => {
+    setPick({ type, gender: 'all' });
+    document.getElementById('our-pieces')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
     <>
       <section className="px-5 pb-6 pt-10 sm:px-6 sm:pb-8 sm:pt-14">
         <div className="mx-auto max-w-[1248px]">
           <div className={eyebrow}>
-            <span lang="hi" className="tracking-normal">{c.hi}</span> · Collections
+            <span lang="hi" className="tracking-normal">
+              {c.hi}
+            </span>{' '}
+            · Collections
           </div>
           <h1 className="m-0 font-display text-[40px] font-semibold leading-[1.1] sm:text-[60px]">{c.title}</h1>
           <p className="mb-0 mt-3 text-body">{c.line}</p>
@@ -26,44 +47,88 @@ export default function Collection({ id, stock }) {
 
       <section className="px-4 pb-16 sm:px-6 sm:pb-24">
         <div className="mx-auto max-w-[1248px]">
-          <nav className="-mx-4 mb-8 flex gap-2.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" aria-label="Collections">
+          <nav className="-mx-4 mb-10 flex gap-2.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" aria-label="Collections">
             {collections.map((x) => (
-              <Link
-                key={x.id}
-                to={`/collections/${x.id}`}
-                aria-current={x.id === c.id ? 'page' : undefined}
-                className={`inline-flex min-h-12 flex-none items-center rounded-full px-5 text-[14px] font-bold ${
-                  x.id === c.id ? 'bg-ink text-white' : 'border border-chip text-ink hover:border-ink'
-                }`}
-              >
+              <Link key={x.id} to={`/collections/${x.id}`} aria-current={x.id === c.id ? 'page' : undefined} className={`${chip(x.id === c.id)} min-h-12 px-5`}>
                 {x.short}
               </Link>
             ))}
           </nav>
 
           {live.length > 0 && (
-            <>
-              <h2 className="mb-5 mt-0 flex items-center gap-2.5 font-display text-[28px] font-semibold">
+            <div className="mb-14">
+              <h2 className={`${sectionTitle} flex items-center gap-2.5`}>
                 <span className="size-2.5 rounded-full bg-[#1f9d5c]" aria-hidden="true" /> In the showroom now
               </h2>
-              <div className="mb-14 grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(270px,1fr))] sm:gap-6">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(270px,1fr))] sm:gap-6">
                 {live.map((it) => (
                   <StockCard key={it.tag} it={it} />
                 ))}
               </div>
-              <h2 className="mb-5 mt-0 font-display text-[28px] font-semibold">What we make</h2>
-            </>
+            </div>
           )}
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(270px,1fr))] sm:gap-6">
+          {mine.length > 0 && (
+            <div id="our-pieces" className="mb-14 scroll-mt-28">
+              <h2 className={sectionTitle}>Our pieces</h2>
+              {(types.length > 1 || bothGenders) && (
+                <div className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+                  {types.length > 1 && (
+                    <>
+                      <button type="button" onClick={() => setPick((s) => ({ ...s, type: 'all' }))} className={chip(pick.type === 'all')}>
+                        All ({forGender.length})
+                      </button>
+                      {types.map((t) => (
+                        <button key={t} type="button" onClick={() => setPick((s) => ({ ...s, type: t }))} className={chip(pick.type === t)}>
+                          {PLURAL[t]}
+                        </button>
+                      ))}
+                    </>
+                  )}
+                  {bothGenders && (
+                    <>
+                      <span className="mx-1 hidden w-px self-stretch bg-chip sm:block" aria-hidden="true" />
+                      {[
+                        ['all', 'Everyone'],
+                        ['f', 'Ladies'],
+                        ['m', 'Gents'],
+                      ].map(([g, l]) => (
+                        <button key={g} type="button" onClick={() => chooseGender(g)} className={chip(pick.gender === g)}>
+                          {l}
+                        </button>
+                      ))}
+                    </>
+                  )}
+                </div>
+              )}
+              {shown.length > 0 ? (
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(250px,1fr))] sm:gap-6">
+                  {shown.map((p) => (
+                    <ProductCard key={p.id} p={p} />
+                  ))}
+                </div>
+              ) : (
+                <p className="text-body">Nothing in this choice yet — try another, or ask us on WhatsApp.</p>
+              )}
+            </div>
+          )}
+
+          {mine.length > 0 && <h2 className={sectionTitle}>Everything we make</h2>}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(250px,1fr))] sm:gap-6">
             {c.items.map((item) => {
               const piece = c.itemPieces[item];
+              const type = c.itemTypes?.[item];
+              const count = type ? mine.filter((p) => p.type === type).length : 0;
               return (
                 <article key={item} className={card}>
                   <Photo src={c.itemImages[item]} alt={item} className="aspect-square rounded-2xl" />
-                  <h3 className="mx-2 mb-0.5 mt-3.5 font-display text-[22px] font-semibold leading-tight sm:text-[26px]">{item}</h3>
+                  <h3 className="mx-2 mb-0.5 mt-3.5 font-display text-[20px] font-semibold leading-tight sm:text-[24px]">{item}</h3>
                   <div className="mx-2 mb-3.5 text-[13px] text-body">{c.kind}</div>
-                  {piece ? (
+                  {count > 0 ? (
+                    <button type="button" onClick={() => showType(type)} className={cardBtn}>
+                      See {count} {count === 1 ? 'piece' : 'pieces'}
+                    </button>
+                  ) : piece ? (
                     <Link to={`/piece/${piece}`} className={cardBtn}>
                       View piece
                     </Link>

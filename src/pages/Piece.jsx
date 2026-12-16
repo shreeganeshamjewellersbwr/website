@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { signature, store, whatsapp } from '../data/site';
+import { PRODUCT_IMG, products, TYPES } from '../data/products';
+import ProductCard from '../components/ProductCard';
 import Link from '../components/Link';
 import Photo from '../components/Photo';
 import { eyebrow, outline, solid } from '../components/ui';
@@ -11,6 +13,20 @@ const rupees = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`;
 function findPiece(id, stock) {
   const s = signature.find((p) => p.id === id);
   if (s) return { name: s.name, eyebrow: 'From our showroom', note: s.note, images: s.images, specs: s.specs };
+  const pr = products.find((p) => p.id === id);
+  if (pr) {
+    const rate = stock?.silverRatePerG;
+    const kind = pr.collection === 'jewellery' ? `${TYPES[pr.type]} · ${pr.gender === 'm' ? 'Gents' : 'Ladies'}` : TYPES[pr.type];
+    const specs = [
+      ['Purity', pr.purity],
+      pr.weight && ['Net weight', grams(pr.weight)],
+      pr.making && ['Making', `₹${pr.making} per g`],
+      pr.sizes && ['Size', pr.sizes.join(', ')],
+      ['Price', pr.price ? rupees(pr.price) : 'At the day’s silver rate'],
+      !pr.price && rate && pr.weight && ['Today, about', `${rupees((rate + (pr.making || 0)) * pr.weight)} (at ₹${rate}/g)`],
+    ].filter(Boolean);
+    return { name: pr.name, eyebrow: kind, note: null, images: pr.images.map((f) => PRODUCT_IMG + f), specs, product: pr };
+  }
   const it = (stock?.items ?? []).find((x) => x.tag === id);
   if (!it) return null;
   const name = it.design ? `${it.item} · ${it.design}` : it.item;
@@ -99,7 +115,23 @@ export default function Piece({ id, stock, loading }) {
           <p className="text-[13px] text-body">Ask us for more photos or a video call.</p>
         </div>
       </div>
+      {p.product && <Related p={p.product} />}
     </section>
   );
 }
 
+function Related({ p }) {
+  const same = products.filter((x) => x.id !== p.id && x.type === p.type && x.gender === p.gender);
+  const more = [...same, ...products.filter((x) => x.id !== p.id && x.collection === p.collection && !same.includes(x))].slice(0, 4);
+  if (!more.length) return null;
+  return (
+    <div className="mx-auto mt-16 max-w-[1248px]">
+      <h2 className="mb-5 mt-0 font-display text-[28px] font-semibold sm:text-[32px]">You may also like</h2>
+      <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
+        {more.map((x) => (
+          <ProductCard key={x.id} p={x} />
+        ))}
+      </div>
+    </div>
+  );
+}

@@ -6,6 +6,7 @@ import Home from './pages/Home';
 import Collection from './pages/Collection';
 import Piece from './pages/Piece';
 import { collections, signature, store } from './data/site';
+import { products } from './data/products';
 import { useStock } from './hooks/useStock';
 import { usePath } from './router';
 
@@ -19,7 +20,7 @@ function route(path) {
 
 function titleOf(r) {
   if (r.page === 'collection') return `${collections.find((c) => c.id === r.id).title} | ${store.name}, Beawar`;
-  if (r.page === 'piece') return `${signature.find((p) => p.id === r.id)?.name ?? `Piece ${r.id}`} | ${store.name}`;
+  if (r.page === 'piece') return `${(signature.find((p) => p.id === r.id) ?? products.find((p) => p.id === r.id))?.name ?? `Piece ${r.id}`} | ${store.name}`;
   return `${store.name} | 92.5 & 999 Silver in Beawar`;
 }
 

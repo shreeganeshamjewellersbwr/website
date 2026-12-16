@@ -3,11 +3,25 @@ import { collections, promises, signature, whatsapp } from '../data/site';
 import Link from '../components/Link';
 import Photo from '../components/Photo';
 import StockCard from '../components/StockCard';
+import ProductCard from '../components/ProductCard';
+import { products } from '../data/products';
 import Estimate from '../components/Estimate';
 import Visit from '../components/Visit';
 import { eyebrow, h2, outline, outlineShape, solidShape } from '../components/ui';
 
 const ARCH = 'rounded-[999px_999px_14px_14px]';
+
+/* a mix from the shop's own photographed pieces */
+const PICKS = [
+  'peacock-design-ladies-kada',
+  'rose-gold-butterfly-stud-earrings',
+  'mens-lion-medallion-bracelet',
+  'knot-design-ladies-ring',
+  'emerald-stone-ladies-kada',
+  'leaf-chain-pendant',
+  'mens-rose-gold-floral-accent-kada',
+  'silver-pooja-deepak-diya',
+].map((id) => products.find((p) => p.id === id)).filter(Boolean);
 
 export default function Home({ stock }) {
   const fresh = (stock?.items ?? []).slice(0, 8);
@@ -122,6 +136,20 @@ export default function Home({ stock }) {
                 </div>
               </article>
             ))}
+          </div>
+
+          <div className="mt-14">
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+              <h3 className="m-0 font-display text-[30px] font-semibold">More from our showroom</h3>
+              <Link to="/collections/jewellery" className="border-b border-ink pb-0.5 text-[14px] font-bold">
+                See all jewellery
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
+              {PICKS.map((p) => (
+                <ProductCard key={p.id} p={p} />
+              ))}
+            </div>
           </div>
 
           {fresh.length > 0 && (

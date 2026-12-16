@@ -1,8 +1,7 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { store, whatsapp } from '../data/site';
 import Link from './Link';
-import { outline, solid } from './ui';
 
 const NAV = [
   ['Home', '/'],
@@ -12,40 +11,62 @@ const NAV = [
   ['Visit us', '/#visit'],
 ];
 
-function Mark({ small }) {
+const pill = 'inline-flex min-h-12 items-center justify-center rounded-full px-5 text-[15px] font-bold transition-colors duration-300';
+
+function Mark({ small, dark }) {
   return (
-    <span className={`flex flex-none items-center justify-center rounded-full bg-navy ${small ? 'size-11' : 'size-14'}`}>
+    <span
+      className={`flex flex-none items-center justify-center rounded-full bg-navy transition-shadow duration-300 ${small ? 'size-11' : 'size-14'} ${
+        dark ? 'shadow-[0_0_0_1px_rgba(255,255,255,0.18)]' : ''
+      }`}
+    >
       <img src="/brand/sgj-mark.png" alt="SGJ logo" className={small ? 'w-9' : 'w-[46px]'} />
     </span>
   );
 }
 
-/** back: on an inner page, the phone header shows a Back link */
+/**
+ * Ivory at the top of the page, as the design has it; once the visitor scrolls,
+ * it turns the logo's midnight navy so it stands apart from the page.
+ * back: on an inner page, the phone header shows a Back link.
+ */
 export default function Header({ back = false }) {
+  const [dark, setDark] = useState(() => typeof window !== 'undefined' && window.scrollY > 24);
+
+  useEffect(() => {
+    const on = () => setDark(window.scrollY > 24);
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-ivory/95 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-40 border-b transition-[background-color,border-color,box-shadow,color] duration-300 ${
+        dark ? 'border-transparent bg-navy/95 text-white shadow-[0_10px_30px_-12px_rgba(12,12,34,0.55)] backdrop-blur-md' : 'border-line bg-ivory text-ink'
+      }`}
+    >
       {/* computer */}
-      <div className="mx-auto hidden max-w-[1248px] items-center justify-between gap-5 px-6 py-3.5 lg:flex">
+      <div className={`mx-auto hidden max-w-[1248px] items-center justify-between gap-5 px-6 transition-[padding] duration-300 lg:flex ${dark ? 'py-2.5' : 'py-3.5'}`}>
         <Link to="/" className="flex items-center gap-3">
-          <Mark />
+          <Mark dark={dark} />
           <span className="whitespace-nowrap font-display text-[23px] font-semibold leading-[1.1]">
             Shree Ganesham
             <br />
-            <span className="font-sans text-[10px] font-normal tracking-[0.34em] text-body">JEWELLERS · BEAWAR</span>
+            <span className={`font-sans text-[10px] font-normal tracking-[0.34em] ${dark ? 'text-mist' : 'text-body'}`}>JEWELLERS · BEAWAR</span>
           </span>
         </Link>
         <nav className="flex gap-8 text-[14px] font-medium" aria-label="Main">
           {NAV.map(([l, to]) => (
-            <Link key={l} to={to} className="flex min-h-11 items-center whitespace-nowrap hover:text-sapphire">
+            <Link key={l} to={to} className={`flex min-h-11 items-center whitespace-nowrap transition-colors ${dark ? 'text-white/85 hover:text-white' : 'hover:text-sapphire'}`}>
               {l}
             </Link>
           ))}
         </nav>
         <div className="flex gap-2.5">
-          <a href={`tel:+91${store.phone}`} className={`${outline} !px-5`}>
+          <a href={`tel:+91${store.phone}`} className={`${pill} border ${dark ? 'border-white/60 text-white hover:bg-white/10' : 'border-ink text-ink'}`}>
             Call
           </a>
-          <a href={whatsapp()} target="_blank" rel="noreferrer" className={solid}>
+          <a href={whatsapp()} target="_blank" rel="noreferrer" className={`${pill} px-7 ${dark ? 'bg-white text-ink hover:bg-white/90' : 'bg-ink text-white hover:opacity-85'}`}>
             WhatsApp
           </a>
         </div>
@@ -59,7 +80,7 @@ export default function Header({ back = false }) {
           </Link>
         ) : (
           <Link to="/" aria-label="Home">
-            <Mark small />
+            <Mark small dark={dark} />
           </Link>
         )}
         <Link to="/" className="font-display text-[20px] font-semibold">
