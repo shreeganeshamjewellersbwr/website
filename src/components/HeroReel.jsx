@@ -31,11 +31,11 @@ export default function HeroReel() {
   return (
     <section className="pb-0">
       <div
-        className="relative w-full overflow-hidden bg-night lg:h-[clamp(680px,100svh,980px)]"
+        className="relative h-[calc(100svh-76px)] min-h-[540px] w-full overflow-hidden bg-night sm:h-[min(100svh,900px)] lg:h-[clamp(680px,100svh,980px)]"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
-        <div className="relative aspect-[4/5] overflow-hidden sm:aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto">
+        <div className="absolute inset-0 overflow-hidden">
           {heroVideo ? (
             <video
               src={heroVideo}
@@ -75,7 +75,7 @@ export default function HeroReel() {
           <div className="pointer-events-none absolute inset-x-0 top-0 z-[3] h-36 bg-[linear-gradient(to_bottom,rgba(12,12,34,0.7),rgba(12,12,34,0))] lg:h-44" />
 
           {/* shade so the words read on any photo */}
-          <div className="pointer-events-none absolute inset-0 z-[3] bg-[linear-gradient(to_top,#0c0c22_0%,rgba(12,12,34,0.35)_30%,rgba(12,12,34,0)_50%)] lg:bg-[linear-gradient(100deg,rgba(12,12,34,0.92)_0%,rgba(12,12,34,0.65)_38%,rgba(12,12,34,0)_66%)]" />
+          <div className="pointer-events-none absolute inset-0 z-[3] bg-[linear-gradient(to_top,rgba(12,12,34,0.96)_0%,rgba(12,12,34,0.82)_30%,rgba(12,12,34,0.35)_52%,rgba(12,12,34,0)_68%)] lg:bg-[linear-gradient(100deg,rgba(12,12,34,0.92)_0%,rgba(12,12,34,0.65)_38%,rgba(12,12,34,0)_66%)]" />
 
           {/* now showing + progress */}
           {!heroVideo && (
@@ -121,14 +121,14 @@ export default function HeroReel() {
           )}
         </div>
 
-        <div className="relative z-[4] px-5 pb-9 pt-1 text-white sm:px-9 sm:pb-12 lg:absolute lg:inset-y-0 lg:left-0 lg:flex lg:max-w-[calc(820px+max(2.5rem,(100vw-1248px)/2))] lg:flex-col lg:justify-center lg:pb-16 lg:pt-28 lg:pr-10 lg:pl-[max(2.5rem,calc((100vw-1248px)/2))]">
+        <div className="absolute inset-x-0 bottom-0 z-[4] px-5 pb-14 text-white sm:px-9 sm:pb-16 lg:inset-y-0 lg:left-0 lg:right-auto lg:flex lg:max-w-[calc(820px+max(2.5rem,(100vw-1248px)/2))] lg:flex-col lg:justify-center lg:pb-16 lg:pt-28 lg:pr-10 lg:pl-[max(2.5rem,calc((100vw-1248px)/2))]">
           <div
             className="rise text-[11px] font-bold uppercase tracking-[0.28em] text-sky sm:text-[13px]"
             style={{ animationDelay: "150ms" }}
           >
             {t("Shree Ganesham Jewellers · Beawar", "श्री गणेशम ज्वैलर्स · ब्यावर")}
           </div>
-          <h1 className="m-0 mt-3 font-display text-[46px] font-semibold leading-[0.98] tracking-[-0.01em] sm:text-[76px] lg:text-[112px]">
+          <h1 className="m-0 mt-3 font-display text-[clamp(36px,11.6vw,46px)] font-semibold leading-[0.98] tracking-[-0.01em] sm:text-[76px] lg:text-[112px]">
             <span className="rise block" style={{ animationDelay: "300ms" }}>
               {t("Pure silver,", "शुद्ध चाँदी,")}
             </span>
@@ -140,7 +140,7 @@ export default function HeroReel() {
             </em>
           </h1>
           <p
-            className="rise mb-7 mt-5 max-w-[500px] text-[15px] text-white/80 lg:mb-10 lg:text-[19px]"
+            className="rise mb-6 mt-4 max-w-[500px] text-[14.5px] sm:mb-7 sm:mt-5 sm:text-[15px] text-white/80 lg:mb-10 lg:text-[19px]"
             style={{ animationDelay: "650ms" }}
           >
             {t(

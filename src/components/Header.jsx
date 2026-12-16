@@ -93,7 +93,7 @@ export default function Header({ back = false, overlay = false }) {
             <Mark small dark={light} />
           </Link>
         )}
-        <Link to="/" className="mr-auto font-display text-[19px] font-semibold leading-none sm:mx-auto">
+        <Link to="/" className="mr-auto whitespace-nowrap font-display text-[clamp(16px,4.9vw,19px)] font-semibold leading-none sm:mx-auto">
           Shree Ganesham
         </Link>
         <LangSwitch light={light} />
