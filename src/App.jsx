@@ -36,7 +36,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-ivory font-sans leading-[1.6] text-ink">
-      <Header back={r.page !== 'home'} />
+      <Header back={r.page !== 'home'} overlay={r.page === 'home'} />
       <main>
         {r.page === 'home' && <Home stock={data} />}
         {r.page === 'collection' && <Collection key={r.id + window.location.search} id={r.id} stock={data} />}

@@ -29,7 +29,7 @@ export default function HeroReel() {
   return (
     <section className="pb-0">
       <div
-        className="relative w-full overflow-hidden bg-night lg:h-[clamp(640px,calc(100svh-84px),920px)]"
+        className="relative w-full overflow-hidden bg-night lg:h-[clamp(680px,100svh,980px)]"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
@@ -68,6 +68,9 @@ export default function HeroReel() {
               );
             })
           )}
+
+          {/* shade at the top so the clear header reads on any photo */}
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-[3] h-36 bg-[linear-gradient(to_bottom,rgba(12,12,34,0.7),rgba(12,12,34,0))] lg:h-44" />
 
           {/* shade so the words read on any photo */}
           <div className="pointer-events-none absolute inset-0 z-[3] bg-[linear-gradient(to_top,#0c0c22_0%,rgba(12,12,34,0.35)_30%,rgba(12,12,34,0)_50%)] lg:bg-[linear-gradient(100deg,rgba(12,12,34,0.92)_0%,rgba(12,12,34,0.65)_38%,rgba(12,12,34,0)_66%)]" />
@@ -115,7 +118,7 @@ export default function HeroReel() {
           )}
         </div>
 
-        <div className="relative z-[4] px-5 pb-9 pt-1 text-white sm:px-9 sm:pb-12 lg:absolute lg:inset-y-0 lg:left-0 lg:flex lg:max-w-[calc(820px+max(2.5rem,(100vw-1248px)/2))] lg:flex-col lg:justify-center lg:py-16 lg:pr-10 lg:pl-[max(2.5rem,calc((100vw-1248px)/2))]">
+        <div className="relative z-[4] px-5 pb-9 pt-1 text-white sm:px-9 sm:pb-12 lg:absolute lg:inset-y-0 lg:left-0 lg:flex lg:max-w-[calc(820px+max(2.5rem,(100vw-1248px)/2))] lg:flex-col lg:justify-center lg:pb-16 lg:pt-28 lg:pr-10 lg:pl-[max(2.5rem,calc((100vw-1248px)/2))]">
           <div
             className="rise text-[11px] font-bold uppercase tracking-[0.28em] text-sky sm:text-[13px]"
             style={{ animationDelay: "150ms" }}
