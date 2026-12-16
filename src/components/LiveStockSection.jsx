@@ -154,7 +154,7 @@ function StockCard({ it }) {
             ) : (
               <>
                 {it.price ? <div className="font-bold text-xs sm:text-sm text-[#8F6B1E] tracking-tight">≈ {rupees(it.price)}</div> : null}
-                <div className="text-[10px] text-slate-500 truncate">
+                <div className="text-[10px] leading-tight text-slate-500">
                   Silver{it.makingPerG ? ` + ₹${it.makingPerG}/g making` : ' rate'}
                 </div>
               </>
