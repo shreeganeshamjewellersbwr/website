@@ -12,7 +12,7 @@ import { usePath } from './router';
 
 /* which page an address shows */
 function route(path) {
-  const [, first, second] = path.split('/').map((p) => decodeURIComponent(p || ''));
+  const [, first, second] = path.split('?')[0].split('/').map((p) => decodeURIComponent(p || ''));
   if (first === 'collections') return { page: 'collection', id: collections.some((c) => c.id === second) ? second : 'jewellery' };
   if (first === 'piece' && second) return { page: 'piece', id: second };
   return { page: 'home' };
@@ -39,7 +39,7 @@ export default function App() {
       <Header back={r.page !== 'home'} />
       <main>
         {r.page === 'home' && <Home stock={data} />}
-        {r.page === 'collection' && <Collection key={r.id} id={r.id} stock={data} />}
+        {r.page === 'collection' && <Collection key={r.id + window.location.search} id={r.id} stock={data} />}
         {r.page === 'piece' && <Piece key={r.id} id={r.id} stock={data} loading={!data && !failed} />}
       </main>
       <Footer />

@@ -73,6 +73,55 @@
   transform: scale(1.05);
 }
 
+
+/* the hero film: a slow push-in or drift on each photo, like a camera move */
+@keyframes kb-in {
+  from { transform: scale(1.16) translate(1.5%, 1%); }
+  to { transform: scale(1.02) translate(0, 0); }
+}
+@keyframes kb-out {
+  from { transform: scale(1.02) translate(0, 0); }
+  to { transform: scale(1.16) translate(-1.5%, -1%); }
+}
+@keyframes fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes glint {
+  0% { transform: translateX(-130%) skewX(-18deg); }
+  60%, 100% { transform: translateX(260%) skewX(-18deg); }
+}
+.rise {
+  animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.marquee {
+  animation: marquee 38s linear infinite;
+}
+/* a soft light that passes over a photo on hover, like silver catching the light */
+.glint {
+  position: relative;
+  overflow: hidden;
+}
+.glint::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: translateX(-130%) skewX(-18deg);
+  pointer-events: none;
+}
+.glint:hover::after {
+  animation: glint 1.1s ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -84,5 +133,11 @@
   }
   .zoom img {
     transition: none;
+  }
+  .rise,
+  .marquee,
+  .kb,
+  .glint:hover::after {
+    animation: none !important;
   }
 }

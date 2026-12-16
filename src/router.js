@@ -18,7 +18,7 @@ function scrollTo(hash) {
 
 export function navigate(to) {
   const url = new URL(to, window.location.href);
-  const samePage = url.pathname === window.location.pathname;
+  const samePage = url.pathname + url.search === window.location.pathname + window.location.search;
   window.history.pushState(null, '', url.pathname + url.search + url.hash);
   if (!samePage) notify();
   scrollTo(url.hash);
@@ -30,6 +30,6 @@ export function usePath() {
       subs.add(cb);
       return () => subs.delete(cb);
     },
-    () => window.location.pathname,
+    () => window.location.pathname + window.location.search,
   );
 }

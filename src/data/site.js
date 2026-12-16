@@ -138,6 +138,35 @@ export const collections = [
   },
 ];
 
+/*
+ * The hero film. When the shop records a short video (10–20 s, a piece turning
+ * on velvet), put it in public/assets/video/ and set heroVideo to its path:
+ * it then plays in place of the photo film.
+ */
+export const heroVideo = null;
+
+export const heroSlides = [
+  { src: IMG + 'bridal_model.jpg', alt: 'A bride in silver jewellery', pos: '68% 30%', label: 'Bridal silver', to: '/collections/jewellery' },
+  { src: PRODUCTS + 'peacock-design-ladies-kada-1.jpg', alt: 'Peacock design ladies kada', pos: 'center', label: 'Peacock Design Ladies Kada', to: '/piece/peacock-design-ladies-kada' },
+  { src: IMG + 'card_silver_articles.jpg', alt: 'Silver Ganesh murti on a pooja thali', pos: 'center 40%', label: '999 Silver Murti', to: '/collections/murti' },
+  { src: PRODUCTS + 'mens-rose-gold-floral-accent-kada-1.jpg', alt: 'Men’s rose gold floral accent kada', pos: 'center', label: 'Men’s Rose Gold Floral Kada', to: '/piece/mens-rose-gold-floral-accent-kada' },
+  { src: IMG + 'card_silver_jewellery.jpg', alt: 'Silver necklace set', pos: 'center', label: 'Necklace & earring sets', to: '/collections/jewellery' },
+];
+
+/* the category photo wall on the home page; big: a large tile */
+export const categories = [
+  { label: 'Kadas', img: PRODUCTS + 'emerald-stone-ladies-kada-1.jpg', to: '/collections/jewellery?type=kada#our-pieces', big: true },
+  { label: 'Rings', img: PRODUCTS + 'knot-design-ladies-ring-1.jpg', to: '/collections/jewellery?type=ring#our-pieces' },
+  { label: 'Earrings', img: PRODUCTS + 'rose-gold-butterfly-stud-earrings-1.jpg', to: '/collections/jewellery?type=earring#our-pieces' },
+  { label: 'Pendants', img: PRODUCTS + 'leaf-chain-pendant-1.jpg', to: '/collections/jewellery?type=pendant#our-pieces' },
+  { label: 'Bracelets', img: IMG + 'infinity_bracelet.jpg', to: '/collections/jewellery?type=bracelet#our-pieces' },
+  { label: 'For Him', img: PRODUCTS + 'mens-lion-medallion-bracelet-2.jpg', to: '/collections/jewellery?g=m#our-pieces' },
+  { label: 'Silver Bartan', img: PRODUCTS + 'silver-utensils.jpg', to: '/collections/bartan?type=bartan#our-pieces', wide: true },
+  { label: 'Pooja', img: PRODUCTS + 'silver-pooja-deepak-diya-1.jpg', to: '/collections/bartan?type=pooja#our-pieces' },
+  { label: '999 Murti', img: IMG + 'card_silver_articles.jpg', to: '/collections/murti', wide: true },
+  { label: 'Silver Coins', img: PRODUCTS + 'silver-coins.jpg', to: '/collections/coins', wide: true },
+];
+
 /* pieces photographed in the showroom */
 export const signature = [
   {

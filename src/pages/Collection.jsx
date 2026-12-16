@@ -17,7 +17,13 @@ export default function Collection({ id, stock }) {
   const c = collections.find((x) => x.id === id) ?? collections[0];
   const live = (stock?.items ?? []).filter((it) => c.segments.includes(it.segmentId));
   const mine = products.filter((p) => p.collection === c.id);
-  const [pick, setPick] = useState({ type: 'all', gender: 'all' });
+  // a link such as ?type=ring&g=m (from the home page's category wall) opens with that filter on
+  const [pick, setPick] = useState(() => {
+    const q = new URLSearchParams(window.location.search);
+    const g = ['m', 'f'].includes(q.get('g')) ? q.get('g') : 'all';
+    const t = q.get('type');
+    return { gender: g, type: mine.some((p) => p.type === t && (g === 'all' || p.gender === g)) ? t : 'all' };
+  });
   const forGender = mine.filter((p) => pick.gender === 'all' || p.gender === pick.gender);
   const types = [...new Set(forGender.map((p) => p.type))];
   const bothGenders = mine.some((p) => p.gender === 'm') && mine.some((p) => p.gender === 'f');
