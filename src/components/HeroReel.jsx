@@ -5,7 +5,7 @@ import Link from "./Link";
 
 const STEP = 6000;
 const btn =
-  "min-h-12 items-center justify-center gap-2 rounded-full px-7 text-[15px] font-bold transition-colors";
+  "min-h-12 items-center justify-center gap-2 rounded-full px-7 text-[15px] lg:min-h-14 lg:px-9 lg:text-[16px] font-bold transition-colors";
 
 /*
  * The home page's opening film: the shop's photos one after another with a slow
@@ -27,13 +27,13 @@ export default function HeroReel() {
   const slide = heroSlides[i];
 
   return (
-    <section className="px-3 pb-8 pt-3 sm:px-5 lg:px-6 lg:pb-16 lg:pt-5">
+    <section className="pb-0">
       <div
-        className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[22px] bg-night lg:h-[min(720px,calc(100svh-120px))] lg:rounded-[28px]"
+        className="relative w-full overflow-hidden bg-night lg:h-[clamp(640px,calc(100svh-84px),920px)]"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
-        <div className="relative aspect-square overflow-hidden sm:aspect-[16/10] lg:absolute lg:inset-0 lg:aspect-auto">
+        <div className="relative aspect-[4/5] overflow-hidden sm:aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto">
           {heroVideo ? (
             <video
               src={heroVideo}
@@ -70,11 +70,11 @@ export default function HeroReel() {
           )}
 
           {/* shade so the words read on any photo */}
-          <div className="pointer-events-none absolute inset-0 z-[3] bg-[linear-gradient(to_top,#0c0c22_0%,rgba(12,12,34,0.35)_30%,rgba(12,12,34,0)_50%)] lg:bg-[linear-gradient(100deg,rgba(12,12,34,0.9)_0%,rgba(12,12,34,0.6)_40%,rgba(12,12,34,0)_70%)]" />
+          <div className="pointer-events-none absolute inset-0 z-[3] bg-[linear-gradient(to_top,#0c0c22_0%,rgba(12,12,34,0.35)_30%,rgba(12,12,34,0)_50%)] lg:bg-[linear-gradient(100deg,rgba(12,12,34,0.92)_0%,rgba(12,12,34,0.65)_38%,rgba(12,12,34,0)_66%)]" />
 
           {/* now showing + progress */}
           {!heroVideo && (
-            <div className="absolute inset-x-5 bottom-5 z-[5] flex items-center gap-4 sm:inset-x-9 lg:bottom-8 lg:left-auto lg:right-10 lg:w-[380px] lg:flex-col lg:items-end">
+            <div className="absolute inset-x-5 bottom-5 z-[5] flex items-center gap-4 sm:inset-x-9 lg:bottom-10 lg:left-auto lg:right-[max(2.5rem,calc((100vw-1248px)/2))] lg:w-[420px] lg:flex-col lg:items-end">
               <Link
                 key={i}
                 to={slide.to}
@@ -115,14 +115,14 @@ export default function HeroReel() {
           )}
         </div>
 
-        <div className="relative z-[4] px-5 pb-7 pt-1 text-white sm:px-9 sm:pb-10 lg:absolute lg:inset-y-0 lg:left-0 lg:flex lg:max-w-[720px] lg:flex-col lg:justify-center lg:p-16">
+        <div className="relative z-[4] px-5 pb-9 pt-1 text-white sm:px-9 sm:pb-12 lg:absolute lg:inset-y-0 lg:left-0 lg:flex lg:max-w-[calc(820px+max(2.5rem,(100vw-1248px)/2))] lg:flex-col lg:justify-center lg:py-16 lg:pr-10 lg:pl-[max(2.5rem,calc((100vw-1248px)/2))]">
           <div
-            className="rise text-[11px] font-bold uppercase tracking-[0.24em] text-sky sm:text-[12px]"
+            className="rise text-[11px] font-bold uppercase tracking-[0.28em] text-sky sm:text-[13px]"
             style={{ animationDelay: "150ms" }}
           >
             Shree Ganesham Jewellers · Beawar
           </div>
-          <h1 className="m-0 mt-2 font-display text-[40px] font-medium leading-[1.04] sm:text-[64px] lg:text-[88px]">
+          <h1 className="m-0 mt-3 font-display text-[46px] font-semibold leading-[0.98] tracking-[-0.01em] sm:text-[76px] lg:text-[112px]">
             <span className="rise block" style={{ animationDelay: "300ms" }}>
               Pure silver,
             </span>
@@ -134,7 +134,7 @@ export default function HeroReel() {
             </em>
           </h1>
           <p
-            className="rise mb-6 mt-4 max-w-[460px] text-[15px] text-white/80 lg:mb-9 lg:text-[18px]"
+            className="rise mb-7 mt-5 max-w-[500px] text-[15px] text-white/80 lg:mb-10 lg:text-[19px]"
             style={{ animationDelay: "650ms" }}
           >
             Jewellery, zewar, 999 murti, pooja bartan and coins — weighed in
