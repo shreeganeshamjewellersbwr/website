@@ -1,58 +1,48 @@
-import React, { useMemo, useState } from 'react';
-import { MessageCircle } from 'lucide-react';
+import React, { useEffect } from 'react';
 import Header from './components/Header';
-import Hero from './components/Hero';
-import SilverHouse from './components/SilverHouse';
-import LiveStockSection from './components/LiveStockSection';
-import Signature from './components/Signature';
-import Pricing from './components/Pricing';
-import OurPromise from './components/OurPromise';
-import Visit from './components/Visit';
 import Footer from './components/Footer';
-import { houses, whatsapp } from './data/site';
+import MobileBar from './components/MobileBar';
+import Home from './pages/Home';
+import Collection from './pages/Collection';
+import Piece from './pages/Piece';
+import { collections, signature, store } from './data/site';
 import { useStock } from './hooks/useStock';
+import { usePath } from './router';
+
+/* which page an address shows */
+function route(path) {
+  const [, first, second] = path.split('/').map((p) => decodeURIComponent(p || ''));
+  if (first === 'collections') return { page: 'collection', id: collections.some((c) => c.id === second) ? second : 'jewellery' };
+  if (first === 'piece' && second) return { page: 'piece', id: second };
+  return { page: 'home' };
+}
+
+function titleOf(r) {
+  if (r.page === 'collection') return `${collections.find((c) => c.id === r.id).title} | ${store.name}, Beawar`;
+  if (r.page === 'piece') return `${signature.find((p) => p.id === r.id)?.name ?? `Piece ${r.id}`} | ${store.name}`;
+  return `${store.name} | 92.5 & 999 Silver in Beawar`;
+}
 
 export default function App() {
-  const { data } = useStock();
-  // a collection's "See in the showroom" filters the live list
-  const [focus, setFocus] = useState(null);
+  const { data, failed } = useStock();
+  const r = route(usePath());
 
-  // live pieces per collection
-  const counts = useMemo(() => {
-    const out = {};
-    for (const h of houses) out[h.id] = (data?.items ?? []).filter((it) => h.segments.includes(it.segmentId)).length;
-    return out;
-  }, [data]);
+  useEffect(() => {
+    document.title = titleOf(r);
+  }, [r.page, r.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const pieceText = r.page === 'piece' ? `Namaste ${store.name}, please share the price of this piece: ${window.location.href}` : undefined;
 
   return (
-    <div className="min-h-screen bg-night">
-      <Header />
+    <div className="min-h-screen bg-ivory font-sans leading-[1.6] text-ink">
+      <Header back={r.page !== 'home'} />
       <main>
-        <Hero />
-        <SilverHouse
-          counts={counts}
-          onSeeLive={(h) => {
-            setFocus({ ...h });
-            requestAnimationFrame(() => document.getElementById('in-store')?.scrollIntoView({ behavior: 'smooth' }));
-          }}
-        />
-        <LiveStockSection data={data} focus={focus} onClearFocus={() => setFocus(null)} />
-        <Signature />
-        <Pricing />
-        <OurPromise />
-        <Visit />
+        {r.page === 'home' && <Home stock={data} />}
+        {r.page === 'collection' && <Collection key={r.id} id={r.id} stock={data} />}
+        {r.page === 'piece' && <Piece key={r.id} id={r.id} stock={data} loading={!data && !failed} />}
       </main>
       <Footer />
-
-      <a
-        href={whatsapp()}
-        target="_blank"
-        rel="noreferrer"
-        className="fixed bottom-5 right-5 z-40 flex size-14 items-center justify-center rounded-full bg-emerald-500 text-white shadow-[0_12px_30px_-8px_rgba(16,185,129,0.6)] transition-transform hover:scale-105"
-        aria-label="Chat with us on WhatsApp"
-      >
-        <MessageCircle className="size-6" />
-      </a>
+      <MobileBar text={pieceText} />
     </div>
   );
 }

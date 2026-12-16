@@ -1,99 +1,74 @@
-import React, { useEffect, useState } from 'react';
-import { Menu, MessageCircle, Phone, X } from 'lucide-react';
+import React from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { store, whatsapp } from '../data/site';
+import Link from './Link';
+import { outline, solid } from './ui';
 
-const LINKS = [
-  ['Collections', '#collections'],
-  ['Showroom Pieces', '#signature'],
-  ['How We Price', '#pricing'],
-  ['Our Promise', '#promise'],
-  ['Visit Us', '#visit'],
+const NAV = [
+  ['Home', '/'],
+  ['Collections', '/collections/jewellery'],
+  ['Showroom pieces', '/#pieces'],
+  ['How we price', '/#pricing'],
+  ['Visit us', '/#visit'],
 ];
 
-export default function Header() {
-  const [solid, setSolid] = useState(false);
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 40);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
+function Mark({ small }) {
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        solid || open ? 'bg-night/90 backdrop-blur-md border-b border-line/70' : 'bg-transparent border-b border-transparent'
-      }`}
-    >
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-        <a href="#top" className="flex items-center gap-3" aria-label={`${store.name}, home`}>
-          <img src="/brand/sgj-mark.png" alt="" className="h-11 w-auto drop-shadow-[0_0_12px_rgba(91,140,255,0.35)]" />
-          <span className="leading-tight">
-            <span className="block font-caps text-[15px] font-semibold tracking-[0.14em] text-chrome">SHREE GANESHAM</span>
-            <span className="block font-caps text-[10px] tracking-[0.42em] text-silver-3">JEWELLERS · BEAWAR</span>
-          </span>
-        </a>
+    <span className={`flex flex-none items-center justify-center rounded-full bg-navy ${small ? 'size-11' : 'size-14'}`}>
+      <img src="/brand/sgj-mark.png" alt="SGJ logo" className={small ? 'w-9' : 'w-[46px]'} />
+    </span>
+  );
+}
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
-          {LINKS.map(([label, href]) => (
-            <a key={href} href={href} className="text-[13px] font-medium tracking-wide text-silver-2 transition-colors hover:text-white">
-              {label}
-            </a>
+/** back: on an inner page, the phone header shows a Back link */
+export default function Header({ back = false }) {
+  return (
+    <header className="sticky top-0 z-40 border-b border-line bg-ivory/95 backdrop-blur-md">
+      {/* computer */}
+      <div className="mx-auto hidden max-w-[1248px] items-center justify-between gap-5 px-6 py-3.5 lg:flex">
+        <Link to="/" className="flex items-center gap-3">
+          <Mark />
+          <span className="whitespace-nowrap font-display text-[23px] font-semibold leading-[1.1]">
+            Shree Ganesham
+            <br />
+            <span className="font-sans text-[10px] font-normal tracking-[0.34em] text-body">JEWELLERS · BEAWAR</span>
+          </span>
+        </Link>
+        <nav className="flex gap-8 text-[14px] font-medium" aria-label="Main">
+          {NAV.map(([l, to]) => (
+            <Link key={l} to={to} className="flex min-h-11 items-center whitespace-nowrap hover:text-sapphire">
+              {l}
+            </Link>
           ))}
         </nav>
-
-        <div className="flex items-center gap-2">
-          <a
-            href={`tel:+91${store.phone}`}
-            className="hidden size-10 items-center justify-center rounded-full border border-line text-silver-2 transition-colors hover:border-silver-3 hover:text-white sm:flex"
-            aria-label={`Call ${store.phoneLabel}`}
-          >
-            <Phone className="size-4" />
+        <div className="flex gap-2.5">
+          <a href={`tel:+91${store.phone}`} className={`${outline} !px-5`}>
+            Call
           </a>
-          <a
-            href={whatsapp()}
-            target="_blank"
-            rel="noreferrer"
-            className="btn-silver hidden h-10 items-center gap-2 rounded-full px-4 text-[13px] font-semibold sm:flex"
-          >
-            <MessageCircle className="size-4" /> WhatsApp
+          <a href={whatsapp()} target="_blank" rel="noreferrer" className={solid}>
+            WhatsApp
           </a>
-          <button
-            type="button"
-            onClick={() => setOpen((o) => !o)}
-            className="flex size-10 items-center justify-center rounded-full border border-line text-silver lg:hidden"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
-          >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
-          </button>
         </div>
       </div>
 
-      {open && (
-        <nav className="border-t border-line/70 px-5 pb-6 pt-2 lg:hidden" aria-label="Mobile">
-          {LINKS.map(([label, href]) => (
-            <a
-              key={href}
-              href={href}
-              onClick={() => setOpen(false)}
-              className="block border-b border-line/50 py-3.5 font-display text-xl text-silver"
-            >
-              {label}
-            </a>
-          ))}
-          <div className="mt-5 grid grid-cols-2 gap-3">
-            <a href={`tel:+91${store.phone}`} className="flex h-11 items-center justify-center gap-2 rounded-full border border-line text-sm text-silver">
-              <Phone className="size-4" /> Call
-            </a>
-            <a href={whatsapp()} target="_blank" rel="noreferrer" className="btn-silver flex h-11 items-center justify-center gap-2 rounded-full text-sm font-semibold">
-              <MessageCircle className="size-4" /> WhatsApp
-            </a>
-          </div>
-        </nav>
-      )}
+      {/* phone */}
+      <div className="flex items-center justify-between gap-3 px-4 py-2.5 lg:hidden">
+        {back ? (
+          <Link to="/" className="flex min-h-11 min-w-11 items-center gap-1 text-[14px]">
+            <ArrowLeft className="size-4" /> Back
+          </Link>
+        ) : (
+          <Link to="/" aria-label="Home">
+            <Mark small />
+          </Link>
+        )}
+        <Link to="/" className="font-display text-[20px] font-semibold">
+          Shree Ganesham
+        </Link>
+        <a href={`tel:+91${store.phone}`} className="flex min-h-11 min-w-11 items-center justify-end text-[14px]">
+          Call
+        </a>
+      </div>
     </header>
   );
 }

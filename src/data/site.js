@@ -22,92 +22,133 @@ export const store = {
 export const whatsapp = (text = 'Namaste Shree Ganesham Jewellers, I visited your website and would like to know more.') =>
   `https://wa.me/91${store.phone}?text=${encodeURIComponent(text)}`;
 
+const IMG = '/assets/images/';
+
 /*
- * The shop's collections, as its own item lists have them.
- * art: the drawing shown; segments: the shop app's ids, to count live stock.
+ * The six collections, as the shop's own item lists have them.
+ * image: null shows the SGJ mark until the shop sends a photo.
+ * itemImages / itemPieces: a photo for an item, and a showroom piece it opens.
+ * segments: the shop app's ids, to find live stock.
  */
-export const houses = [
+export const collections = [
   {
     id: 'jewellery',
     title: '92.5 Silver Jewellery',
+    short: '92.5 Jewellery',
     hi: 'चाँदी के गहने',
     line: 'Sterling silver for every day and every celebration.',
-    art: 'payal',
+    sample: 'Payal · Kada · Chains · Toe Rings',
+    kind: '92.5 sterling · sold by weight',
+    image: IMG + 'card_silver_jewellery.jpg',
     items: ['Payal', 'Kada', 'Chains', 'Toe Rings', 'Pendant Sets', 'Bracelets', 'Earrings & Tops', 'Baby Nazariya'],
+    itemImages: { 'Pendant Sets': IMG + 'card_silver_jewellery.jpg', Bracelets: IMG + 'infinity_bracelet.jpg' },
+    itemPieces: { Bracelets: 'infinity-bracelet' },
     segments: ['925', 'mrp'],
   },
   {
     id: 'zewar',
     title: 'Zewar',
+    short: 'Zewar',
     hi: 'ज़ेवर',
     line: 'Heavy traditional silver — kada, kandora and handmade payal.',
-    art: 'kada',
+    sample: 'Kandora · Bangles · Baby Kada',
+    kind: 'Traditional silver · sold by weight',
+    image: IMG + 'infinity_bracelet_model.jpg',
     items: ['Kada', 'Kada Payal', 'Handmade Payal', 'Kandora', 'Bangles', 'Baby Kada'],
+    itemImages: {},
+    itemPieces: {},
     segments: ['jhewar'],
   },
   {
     id: 'murti',
     title: '999 Silver Murti',
+    short: '999 Murti',
     hi: 'चाँदी की मूर्ति',
     line: 'Pure silver murti for the home mandir and for gifting.',
-    image: '/assets/images/card_silver_articles.jpg',
+    sample: 'Laxmi Ganesh · Kuber · Khatushyam Ji',
+    kind: '999 fine silver · by weight or MRP',
+    image: IMG + 'card_silver_articles.jpg',
     items: ['Laxmi Ganesh', 'Kuber', 'Radha Krishna', 'Khatushyam Ji', 'Shreenath Ji', 'Hanuman Ji', 'Shiv Pariwar'],
+    itemImages: { 'Laxmi Ganesh': IMG + 'card_silver_articles.jpg' },
+    itemPieces: {},
     segments: ['murti'],
   },
   {
     id: 'bartan',
     title: 'Bartan & Pooja',
+    short: 'Bartan & Pooja',
     hi: 'बर्तन और पूजा',
     line: 'Thali, deepak, ghanti and silver for the dining table.',
-    art: 'thali',
+    sample: 'Pooja Thali · Deepak · Katori',
+    kind: 'Silver · sold by weight',
+    image: null,
     items: ['Pooja Thali', 'Deepak', 'Ghanti', 'Glass', 'Katori', 'Agarbatti Stand', 'Dibbi'],
+    itemImages: {},
+    itemPieces: {},
     segments: ['bartan'],
   },
   {
     id: 'coins',
     title: 'Silver Coins',
+    short: 'Silver Coins',
     hi: 'चाँदी के सिक्के',
     line: 'For Dhanteras, Diwali, weddings and every shubh muhurat.',
-    art: 'coins',
-    items: ['5 g', '10 g', '20 g', '50 g', '100 g'],
+    sample: '5 g · 10 g · 20 g · 50 g · 100 g',
+    kind: '999 fine silver · sold by weight',
+    image: IMG + 'card_gift_items.jpg',
+    items: ['5 g Coin', '10 g Coin', '20 g Coin', '50 g Coin', '100 g Coin'],
+    itemImages: {},
+    itemPieces: {},
     segments: ['coin'],
   },
   {
     id: 'gifting',
     title: 'Gifting & Gold Foil',
-    hi: 'गिफ्ट और गोल्ड फ़ॉइल',
-    line: 'Gold foil frames of your Bhagwan, German silver and keepsakes that say shubh.',
-    art: 'frame',
+    short: 'Gifting',
+    hi: 'शुभ लाभ',
+    line: 'Gold foil frames of your Bhagwan and keepsakes that say shubh.',
+    sample: 'Frames · Dry Fruit Box · Tea Cup Set',
+    kind: 'Fixed price on the tag',
+    image: null,
     items: ['Gold Foil Frames', 'Dry Fruit Box', 'Tea Cup Set', 'Pen Box', 'Elephant', 'Peacock', 'Keychain'],
+    itemImages: {},
+    itemPieces: {},
     segments: ['gifting', 'gold'],
   },
 ];
-
-/* names that run along the ribbon under the hero */
-export const ribbon = ['Payal', 'Kada', 'Toe Rings', 'Chains', 'Laxmi Ganesh Murti', 'Pooja Thali', 'Deepak', 'Silver Coins', 'Kandora', 'Gold Foil Frames', 'Baby Nazariya', 'Ghanti'];
 
 /* pieces photographed in the showroom */
 export const signature = [
   {
     id: 'infinity-bracelet',
     name: 'Infinity Link Bracelet',
-    kind: '92.5 Sterling Silver · Cubic Zirconia',
-    weight: '8.700 g net',
+    kind: '92.5 Sterling · Cubic Zirconia',
+    weight: '8.700 g',
     note: 'An infinity loop link set with brilliant-cut stones and a secure lobster lock.',
-    images: [
-      '/assets/images/infinity_bracelet.jpg',
-      '/assets/images/infinity_bracelet_macro.jpg',
-      '/assets/images/infinity_bracelet_full.jpg',
-      '/assets/images/infinity_bracelet_model.jpg',
+    image: IMG + 'infinity_bracelet.jpg',
+    images: [IMG + 'infinity_bracelet_full.jpg', IMG + 'infinity_bracelet_macro.jpg', IMG + 'infinity_bracelet_model.jpg'],
+    specs: [
+      ['Purity', '92.5 Sterling Silver'],
+      ['Stones', 'Cubic Zirconia'],
+      ['Net weight', '8.700 g'],
+      ['Clasp', 'Lobster lock'],
+      ['Price', 'At the day’s silver rate'],
     ],
   },
   {
     id: 'green-stone-bracelet',
     name: 'Green Stone Tennis Bracelet',
-    kind: '92.5 Sterling Silver · Green Stones & CZ',
-    weight: '12.350 g net',
+    kind: '92.5 Sterling · Green Stones & CZ',
+    weight: '12.350 g',
     note: 'Oval green stones between prong-set cubic zirconia, finished by hand.',
-    images: ['/assets/images/emerald_bracelet.jpg', '/assets/images/emerald_bracelet_macro.jpg', '/assets/images/emerald_bracelet_full.jpg'],
+    image: IMG + 'emerald_bracelet_full.jpg',
+    images: [IMG + 'emerald_bracelet_full.jpg', IMG + 'emerald_bracelet.jpg', IMG + 'emerald_bracelet_macro.jpg'],
+    specs: [
+      ['Purity', '92.5 Sterling Silver'],
+      ['Stones', 'Green stones & cubic zirconia'],
+      ['Net weight', '12.350 g'],
+      ['Price', 'At the day’s silver rate'],
+    ],
   },
 ];
 
@@ -119,14 +160,14 @@ export const promises = [
   },
   {
     title: 'Every piece weighed',
-    text: 'Each piece carries its own tag with its net weight, so you know exactly what you buy.',
+    text: 'Each piece carries its own tag with its net weight.',
   },
   {
     title: 'Help choosing',
-    text: 'Tell us the occasion and your budget — we will help you choose, in the shop or on WhatsApp.',
+    text: 'Tell us the occasion and budget — in the shop or on WhatsApp.',
   },
   {
     title: 'Repairs & polishing',
-    text: 'Bring your silver back to us for repairs, polishing and small changes.',
+    text: 'Bring your silver back for repairs, polishing and small changes.',
   },
 ];

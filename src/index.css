@@ -1,162 +1,88 @@
 @import "tailwindcss";
 
-/* SGJ: the logo's midnight navy, chrome silver and the sapphire of its gem */
+/* SGJ: warm ivory paper, the logo's midnight navy, a touch of its sapphire */
 @theme {
-  --color-night: #0a0a1d;
-  --color-navy: #11112d;
-  --color-navy-2: #181840;
-  --color-navy-3: #22224f;
-  --color-line: #2c2c5c;
-  --color-silver: #e4e8f0;
-  --color-silver-2: #b8bfcf;
-  --color-silver-3: #8a92a8;
-  --color-sapphire: #5b8cff;
-  --color-sapphire-2: #3b6ae0;
-  --color-pearl: #f4f5f9;
-  --color-ink: #14142e;
+  --color-ivory: #f7f4ee;
+  --color-paper: #ffffff;
+  --color-sand: #eee9df;
+  --color-line: #e4dfd4;
+  --color-line-2: #d6d0c4;
+  --color-chip: #c6c9da;
+  --color-rule: #d5d8e6;
+  --color-ink: #15152f;
+  --color-navy: #12122f;
+  --color-night: #0c0c22;
+  --color-body: #4c4e60;
+  --color-muted: #5e6072;
+  --color-mist: #b9bdcf;
+  --color-sapphire: #3a55c4;
+  --color-sky: #9db0f5;
 
   --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-caps: "Cinzel", Georgia, serif;
   --font-sans: "Manrope", system-ui, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
   }
   body {
-    background: var(--color-night);
-    color: var(--color-silver);
+    background: var(--color-ivory);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
   ::selection {
-    background: var(--color-sapphire);
+    background: var(--color-navy);
     color: white;
   }
 }
 
-/* polished-silver lettering, like the logo */
-.text-chrome {
-  background: linear-gradient(180deg, #ffffff 0%, #e6e9f0 38%, #a7aec0 62%, #eef1f6 82%, #c3c9d6 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* arch frames, like a mandir door */
+.arch {
+  border-radius: 999px 999px 18px 18px;
 }
 
-.btn-silver {
-  background: linear-gradient(180deg, #ffffff 0%, #dfe3ec 45%, #b9c0cf 100%);
-  color: var(--color-ink);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 10px 30px -10px rgba(91, 140, 255, 0.45);
-}
-.btn-silver:hover {
-  background: linear-gradient(180deg, #ffffff 0%, #eef1f6 45%, #cfd5e0 100%);
-}
-
-/* the logo's night sky: soft sapphire glow and a few stars */
-.night-sky {
-  background:
-    radial-gradient(60% 50% at 50% 38%, rgba(91, 140, 255, 0.18) 0%, transparent 70%),
-    radial-gradient(40% 40% at 85% 10%, rgba(91, 140, 255, 0.08) 0%, transparent 70%),
-    linear-gradient(180deg, #0a0a1d 0%, #11112d 55%, #0a0a1d 100%);
-}
-.stars {
-  background-image:
-    radial-gradient(1.5px 1.5px at 12% 22%, rgba(255, 255, 255, 0.85), transparent),
-    radial-gradient(1px 1px at 28% 68%, rgba(255, 255, 255, 0.6), transparent),
-    radial-gradient(1.5px 1.5px at 44% 14%, rgba(200, 215, 255, 0.8), transparent),
-    radial-gradient(1px 1px at 63% 78%, rgba(255, 255, 255, 0.55), transparent),
-    radial-gradient(2px 2px at 78% 30%, rgba(255, 255, 255, 0.9), transparent),
-    radial-gradient(1px 1px at 90% 60%, rgba(200, 215, 255, 0.6), transparent),
-    radial-gradient(1px 1px at 6% 84%, rgba(255, 255, 255, 0.5), transparent),
-    radial-gradient(1.5px 1.5px at 54% 46%, rgba(255, 255, 255, 0.35), transparent);
-  animation: twinkle 6s ease-in-out infinite alternate;
-}
-@keyframes twinkle {
-  from { opacity: 0.55; }
-  to { opacity: 1; }
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-sapphire);
 }
 
-/* a thin silver rule with the logo's diamond in the middle */
-.rule {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+/* a gentle rise the first time a block scrolls into view */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.rule::before,
-.rule::after {
-  content: "";
-  height: 1px;
-  width: 3.5rem;
-  background: linear-gradient(90deg, transparent, var(--color-silver-2));
-}
-.rule::after {
-  background: linear-gradient(270deg, transparent, var(--color-silver-2));
+.reveal.in {
+  opacity: 1;
+  transform: none;
 }
 
-.fade-up {
-  animation: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+.zoom img {
+  transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: none; }
-}
-
-
-/* deep velvet display panel with a soft spotlight, like a showroom counter */
-.velvet {
-  background:
-    radial-gradient(70% 60% at 50% 28%, rgba(120, 140, 255, 0.22) 0%, transparent 70%),
-    radial-gradient(120% 90% at 50% 0%, #26265a 0%, #15153a 48%, #0c0c22 100%);
-}
-.velvet-edge {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 30px 60px -30px rgba(0, 0, 0, 0.8);
-}
-
-/* a slow light running across polished silver lettering */
-.shimmer {
-  background: linear-gradient(100deg, #b8bfcf 0%, #ffffff 18%, #9aa2b6 32%, #eef1f6 50%, #aeb5c6 68%, #ffffff 84%, #b8bfcf 100%);
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: shimmer 9s linear infinite;
-}
-@keyframes shimmer {
-  from { background-position: 0% 0; }
-  to { background-position: -220% 0; }
-}
-
-.halo-spin { transform-origin: 300px 300px; animation: spin 120s linear infinite; }
-.halo-spin-rev { transform-origin: 300px 300px; animation: spin 160s linear infinite reverse; }
-@keyframes spin { to { transform: rotate(360deg); } }
-
-.float { animation: float 7s ease-in-out infinite; }
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-
-.marquee { animation: marquee 48s linear infinite; }
-@keyframes marquee { to { transform: translateX(-50%); } }
-
-/* reveal on scroll (set by the Reveal component) */
-.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.reveal.in { opacity: 1; transform: none; }
-
-.grain::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.06;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+.zoom:hover img {
+  transform: scale(1.05);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .stars, .fade-up, .shimmer, .halo-spin, .halo-spin-rev, .float, .marquee { animation: none; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .zoom img {
+    transition: none;
+  }
 }
