@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { heroSlides, heroVideo, whatsapp } from "../data/site";
 import Link from "./Link";
+import { useLang } from "../i18n";
 
 const STEP = 6000;
 const btn =
@@ -25,6 +26,7 @@ export default function HeroReel() {
   };
 
   const slide = heroSlides[i];
+  const { t } = useLang();
 
   return (
     <section className="pb-0">
@@ -83,7 +85,8 @@ export default function HeroReel() {
                 to={slide.to}
                 className="rise hidden items-center gap-2 rounded-full bg-white/15 py-2 pl-4 pr-3 text-[13px] font-semibold text-white backdrop-blur-md hover:bg-white/25 lg:inline-flex"
               >
-                <span className="text-white/65">Now showing</span> {slide.label}
+                <span className="text-white/65">{t("Now showing", "अभी देखें")}</span>{" "}
+                {t(slide.label, slide.hi)}
                 <ArrowRight size={15} />
               </Link>
               <div className="flex w-full gap-2">
@@ -123,25 +126,27 @@ export default function HeroReel() {
             className="rise text-[11px] font-bold uppercase tracking-[0.28em] text-sky sm:text-[13px]"
             style={{ animationDelay: "150ms" }}
           >
-            Shree Ganesham Jewellers · Beawar
+            {t("Shree Ganesham Jewellers · Beawar", "श्री गणेशम ज्वैलर्स · ब्यावर")}
           </div>
           <h1 className="m-0 mt-3 font-display text-[46px] font-semibold leading-[0.98] tracking-[-0.01em] sm:text-[76px] lg:text-[112px]">
             <span className="rise block" style={{ animationDelay: "300ms" }}>
-              Pure silver,
+              {t("Pure silver,", "शुद्ध चाँदी,")}
             </span>
             <em
               className="rise block text-[#dfe4f7]"
               style={{ animationDelay: "480ms" }}
             >
-              crafted with devotion.
+              {t("crafted with devotion.", "श्रद्धा से गढ़ी हुई।")}
             </em>
           </h1>
           <p
             className="rise mb-7 mt-5 max-w-[500px] text-[15px] text-white/80 lg:mb-10 lg:text-[19px]"
             style={{ animationDelay: "650ms" }}
           >
-            Jewellery, zewar, 999 murti, pooja bartan and coins — weighed in
-            front of you at the day’s silver rate.
+            {t(
+              "Jewellery, zewar, 999 murti, pooja bartan and coins — weighed in front of you at the day’s silver rate.",
+              "गहने, ज़ेवर, 999 मूर्ति, पूजा के बर्तन और सिक्के — आपके सामने तौलकर, आज के चाँदी के भाव पर।",
+            )}
           </p>
           <div
             className="rise flex flex-wrap gap-3"
@@ -151,7 +156,7 @@ export default function HeroReel() {
               to="/#shop"
               className={`${btn} inline-flex bg-white text-navy hover:bg-[#e9ecf7]`}
             >
-              Shop by category
+              {t("Shop by category", "कैटेगरी देखें")}
             </Link>
             <a
               href={whatsapp()}
@@ -159,7 +164,7 @@ export default function HeroReel() {
               rel="noreferrer"
               className={`${btn} hidden border border-white/60 text-white hover:bg-white/10 sm:inline-flex`}
             >
-              Ask on WhatsApp
+              {t("Ask on WhatsApp", "व्हाट्सऐप पर पूछें")}
             </a>
           </div>
         </div>

@@ -18,8 +18,8 @@
   --color-sapphire: #3a55c4;
   --color-sky: #9db0f5;
 
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", "Noto Serif Devanagari", Georgia, serif;
+  --font-sans: "Manrope", "Mukta", system-ui, sans-serif;
 }
 
 @layer base {
@@ -120,6 +120,11 @@
 }
 .glint:hover::after {
   animation: glint 1.1s ease-out;
+}
+
+/* Hindi: Devanagari breaks apart with wide letter-spacing, and has no capitals */
+html[lang='hi'] [class*='tracking-'] {
+  letter-spacing: 0 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -2,13 +2,15 @@ import React, { useEffect, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { store, whatsapp } from '../data/site';
 import Link from './Link';
+import { useLang } from '../i18n';
+import LangSwitch from './LangSwitch';
 
 const NAV = [
-  ['Home', '/'],
-  ['Collections', '/collections/jewellery'],
-  ['Showroom pieces', '/#pieces'],
-  ['How we price', '/#pricing'],
-  ['Visit us', '/#visit'],
+  ['Home', 'होम', '/'],
+  ['Collections', 'कलेक्शन', '/collections/jewellery'],
+  ['Showroom pieces', 'शोरूम के गहने', '/#pieces'],
+  ['How we price', 'हमारा भाव', '/#pricing'],
+  ['Visit us', 'हमसे मिलें', '/#visit'],
 ];
 
 const pill = 'inline-flex min-h-12 items-center justify-center rounded-full px-5 text-[15px] font-bold transition-colors duration-300';
@@ -42,6 +44,7 @@ export default function Header({ back = false, overlay = false }) {
 
   // white words: on navy, or over the home page's photo film
   const light = dark || overlay;
+  const { t } = useLang();
 
   return (
     <header
@@ -61,19 +64,20 @@ export default function Header({ back = false, overlay = false }) {
             <span className={`font-sans text-[10px] font-normal tracking-[0.34em] ${light ? 'text-mist' : 'text-body'}`}>JEWELLERS · BEAWAR</span>
           </span>
         </Link>
-        <nav className="flex gap-8 text-[14px] font-medium" aria-label="Main">
-          {NAV.map(([l, to]) => (
-            <Link key={l} to={to} className={`flex min-h-11 items-center whitespace-nowrap transition-colors ${light ? 'text-white/85 hover:text-white' : 'hover:text-sapphire'}`}>
-              {l}
+        <nav className="flex gap-7 text-[14px] font-medium" aria-label="Main">
+          {NAV.map(([l, hi, to]) => (
+            <Link key={to} to={to} className={`flex min-h-11 items-center whitespace-nowrap transition-colors ${light ? 'text-white/85 hover:text-white' : 'hover:text-sapphire'}`}>
+              {t(l, hi)}
             </Link>
           ))}
         </nav>
-        <div className="flex gap-2.5">
+        <div className="flex items-center gap-2.5">
+          <LangSwitch light={light} className="mr-1" />
           <a href={`tel:+91${store.phone}`} className={`${pill} border ${light ? 'border-white/60 text-white hover:bg-white/10' : 'border-ink text-ink'}`}>
-            Call
+            {t('Call', 'कॉल')}
           </a>
           <a href={whatsapp()} target="_blank" rel="noreferrer" className={`${pill} px-7 ${light ? 'bg-white text-ink hover:bg-white/90' : 'bg-ink text-white hover:opacity-85'}`}>
-            WhatsApp
+            {t('WhatsApp', 'व्हाट्सऐप')}
           </a>
         </div>
       </div>
@@ -82,18 +86,19 @@ export default function Header({ back = false, overlay = false }) {
       <div className="flex items-center justify-between gap-3 px-4 py-2.5 lg:hidden">
         {back ? (
           <Link to="/" className="flex min-h-11 min-w-11 items-center gap-1 text-[14px]">
-            <ArrowLeft className="size-4" /> Back
+            <ArrowLeft className="size-4" /> {t('Back', 'वापस')}
           </Link>
         ) : (
           <Link to="/" aria-label="Home">
             <Mark small dark={light} />
           </Link>
         )}
-        <Link to="/" className="font-display text-[20px] font-semibold">
+        <Link to="/" className="mr-auto font-display text-[19px] font-semibold leading-none sm:mx-auto">
           Shree Ganesham
         </Link>
-        <a href={`tel:+91${store.phone}`} className="flex min-h-11 min-w-11 items-center justify-end text-[14px]">
-          Call
+        <LangSwitch light={light} />
+        <a href={`tel:+91${store.phone}`} className="flex min-h-11 min-w-9 items-center justify-end text-[14px]">
+          {t('Call', 'कॉल')}
         </a>
       </div>
     </header>

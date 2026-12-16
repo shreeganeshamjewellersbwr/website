@@ -1,6 +1,8 @@
 import React from 'react';
 import { PRODUCT_IMG } from '../data/products';
 import Link from './Link';
+import { useLang } from '../i18n';
+
 
 const rupees = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`;
 
@@ -9,6 +11,7 @@ const rupees = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`;
  * The whole card opens the piece; a computer also gets the design's button.
  */
 export default function ProductCard({ p }) {
+  const { t } = useLang();
   const [first, second] = p.images;
   return (
     <article className="group relative flex flex-col rounded-2xl bg-paper p-2 sm:rounded-[18px] sm:px-3 sm:pb-4 sm:pt-3">
@@ -24,16 +27,16 @@ export default function ProductCard({ p }) {
         </Link>
       </h3>
       <div className="mx-1 text-[12.5px] leading-snug text-body sm:mx-2 sm:mb-3.5 sm:text-[13px]">
-        {p.price ? rupees(p.price) : `${p.weight.toFixed(2)} g · ₹${p.making}/g making`}
+        {p.price ? rupees(p.price) : `${p.weight.toFixed(2)} g · ₹${p.making}/g ${t('making', 'बनवाई')}`}
       </div>
       <span className="mx-1 mb-1 mt-2 text-[13px] font-bold text-ink sm:hidden" aria-hidden="true">
-        View →
+        {t('View', 'देखें')} →
       </span>
       <span
         className="mt-auto hidden min-h-12 items-center justify-center rounded-full border border-ink text-[14px] font-bold transition-colors group-hover:bg-ink group-hover:text-white sm:flex"
         aria-hidden="true"
       >
-        View piece
+        {t('View piece', 'देखें')}
       </span>
     </article>
   );
