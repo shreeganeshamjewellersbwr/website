@@ -7,8 +7,8 @@ import ProductCard from '../components/ProductCard';
 import StockCard from '../components/StockCard';
 import { eyebrow } from '../components/ui';
 
-const card = 'flex flex-col rounded-[18px] bg-paper px-3 pb-4 pt-3';
-const cardBtn = 'mt-auto flex min-h-12 items-center justify-center rounded-full border border-ink text-[14px] font-bold hover:opacity-85';
+const card = 'flex flex-col rounded-2xl bg-paper p-2 sm:rounded-[18px] sm:px-3 sm:pb-4 sm:pt-3';
+const cardBtn = 'mt-auto flex min-h-11 items-center justify-center rounded-full border border-ink text-[13px] font-bold hover:opacity-85 sm:min-h-12 sm:text-[14px]';
 const chip = (on) => `inline-flex min-h-11 flex-none items-center rounded-full px-[18px] text-[14px] font-bold ${on ? 'bg-ink text-white' : 'border border-chip text-ink hover:border-ink'}`;
 const PLURAL = { kada: 'Kadas', bracelet: 'Bracelets', ring: 'Rings', pendant: 'Pendants', earring: 'Earrings', bartan: 'Bartan', pooja: 'Pooja' };
 const sectionTitle = 'mb-5 mt-0 font-display text-[28px] font-semibold sm:text-[32px]';
@@ -121,9 +121,9 @@ export default function Collection({ id, stock }) {
               const count = type ? mine.filter((p) => p.type === type).length : 0;
               return (
                 <article key={item} className={card}>
-                  <Photo src={c.itemImages[item]} alt={item} className="aspect-square rounded-2xl" />
-                  <h3 className="mx-2 mb-0.5 mt-3.5 font-display text-[20px] font-semibold leading-tight sm:text-[24px]">{item}</h3>
-                  <div className="mx-2 mb-3.5 text-[13px] text-body">{c.kind}</div>
+                  <Photo src={c.itemImages[item]} alt={item} className="aspect-square rounded-xl sm:rounded-2xl" />
+                  <h3 className="mx-1 mb-0.5 mt-2.5 font-display text-[18px] font-semibold leading-tight sm:mx-2 sm:mt-3.5 sm:text-[24px]">{item}</h3>
+                  <div className="mx-1 mb-3 text-[12.5px] leading-snug text-body sm:mx-2 sm:mb-3.5 sm:text-[13px]">{c.kind}</div>
                   {count > 0 ? (
                     <button type="button" onClick={() => showType(type)} className={cardBtn}>
                       See {count} {count === 1 ? 'piece' : 'pieces'}

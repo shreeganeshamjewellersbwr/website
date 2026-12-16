@@ -7,7 +7,7 @@ import ProductCard from '../components/ProductCard';
 import { products } from '../data/products';
 import Estimate from '../components/Estimate';
 import Visit from '../components/Visit';
-import { eyebrow, h2, outline, outlineShape, solidShape } from '../components/ui';
+import { eyebrow, h2, outlineShape, solidShape } from '../components/ui';
 
 const ARCH = 'rounded-[999px_999px_14px_14px]';
 
@@ -39,13 +39,13 @@ export default function Home({ stock }) {
                 src="/assets/images/bridal_model.jpg"
                 alt="Bride wearing silver jewellery"
                 fetchPriority="high"
-                className={`block aspect-[4/5] w-full object-cover object-[70%_center] lg:aspect-[3/4.4] ${ARCH}`}
+                className="block aspect-[6/5] w-full rounded-[20px] object-cover object-[center_22%] sm:aspect-[4/3] lg:aspect-[3/4.4] lg:rounded-[999px_999px_14px_14px] lg:object-[70%_center]"
               />
             </div>
           </div>
           <div className="min-w-0 lg:order-1 lg:flex-[1_1_520px]">
             <div className={`${eyebrow} hidden lg:block`}>92.5 sterling · 999 fine silver</div>
-            <h1 className="m-0 font-display text-[46px] font-medium leading-[1.06] lg:text-[80px] lg:leading-[1.04]">
+            <h1 className="m-0 font-display text-[40px] font-medium leading-[1.06] sm:text-[56px] lg:text-[80px] lg:leading-[1.04]">
               Pure silver,
               <br />
               <em>crafted with devotion.</em>
@@ -95,8 +95,8 @@ export default function Home({ stock }) {
             {collections.map((c) => (
               <div key={c.id}>
                 <Link to={`/collections/${c.id}`} className="group block">
-                  <div className={`overflow-hidden ${ARCH}`}>
-                    <Photo src={c.image} alt={c.title} label={c.hi} className="aspect-[4/5] transition-transform duration-700 group-hover:scale-[1.03]" />
+                  <div className="overflow-hidden rounded-2xl md:rounded-[22px]">
+                    <Photo src={c.image} alt={c.title} label={c.hi} className="aspect-square transition-transform duration-700 group-hover:scale-[1.03] md:aspect-[4/5]" />
                   </div>
                   <div className="pt-2 md:px-1 md:pt-4">
                     <div lang="hi" className="text-[12px] text-sapphire md:text-[14px]">
@@ -122,15 +122,19 @@ export default function Home({ stock }) {
           </div>
           <div className="flex flex-wrap gap-6">
             {signature.map((p) => (
-              <article key={p.id} className="min-w-0 flex-[1_1_420px] rounded-3xl bg-paper p-3.5">
-                <img src={p.image} alt={p.name} loading="lazy" className="block aspect-[5/4] w-full rounded-2xl object-cover" />
-                <div className="flex flex-wrap items-end justify-between gap-4 px-2 pb-2 pt-5 sm:px-3.5">
+              <article key={p.id} className="relative min-w-0 flex-[1_1_420px] rounded-[20px] bg-paper p-2.5 sm:rounded-3xl sm:p-3.5">
+                <img src={p.image} alt={p.name} loading="lazy" className="block aspect-[4/3] w-full rounded-2xl object-cover sm:aspect-[5/4]" />
+                <div className="flex flex-wrap items-end justify-between gap-3 px-2 pb-2 pt-4 sm:gap-4 sm:px-3.5 sm:pt-5">
                   <div>
                     <div className="text-[13px] text-sapphire">{p.kind}</div>
-                    <h3 className="my-1 font-display text-[26px] font-semibold leading-[1.15] sm:text-[30px]">{p.name}</h3>
+                    <h3 className="my-1 font-display text-[24px] font-semibold leading-[1.15] sm:text-[30px]">
+                      <Link to={`/piece/${p.id}`} className="after:absolute after:inset-0 after:content-[''] sm:after:hidden">
+                        {p.name}
+                      </Link>
+                    </h3>
                     <div className="text-[14px] text-body">Net weight {p.weight} · day’s silver rate</div>
                   </div>
-                  <Link to={`/piece/${p.id}`} className={outline}>
+                  <Link to={`/piece/${p.id}`} className={`${outlineShape} hidden sm:inline-flex`}>
                     View piece
                   </Link>
                 </div>
@@ -177,7 +181,10 @@ export default function Home({ stock }) {
               <span className="hidden lg:inline">Honest silver, openly priced</span>
             </h2>
             <p className="hidden text-[17px] text-body lg:block">Every piece sold by weight uses one simple sum, the same one printed on your bill.</p>
-            <p className="font-display text-[24px] leading-[1.4] lg:text-[30px] lg:leading-[1.35]">(Silver rate + Making) × Net weight = Your price</p>
+            <p className="my-5 rounded-2xl border border-white/15 px-4 py-4 text-center font-display text-[24px] leading-[1.35] sm:border-0 sm:p-0 sm:text-left lg:my-4 lg:text-[30px]">
+              <span className="block sm:inline">(Silver rate + Making)</span> <span className="block sm:inline">× Net weight</span>{' '}
+              <span className="block font-semibold sm:inline sm:font-normal">= Your price</span>
+            </p>
             <p className="m-0 text-[14px] text-mist lg:text-body">
               <span className="lg:hidden">The same sum is printed on your bill.</span>
               <span className="hidden lg:inline">Gifting and gold foil pieces carry one fixed price on the tag.</span>
